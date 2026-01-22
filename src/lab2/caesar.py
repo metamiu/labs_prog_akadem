@@ -1,32 +1,49 @@
 def encrypt_caesar(plaintext: str, shift: int = 3) -> str:
     """
-    Encrypts plaintext using a Caesar cipher.
-    >>> encrypt_caesar("PYTHON")
-    'SBWKRQ'
-    >>> encrypt_caesar("python")
-    'sbwkrq'
-    >>> encrypt_caesar("Python3.6")
-    'Sbwkrq3.6'
-    >>> encrypt_caesar("")
-    ''
+    Шифрует строку шифром Цезаря,
+    буквы сдвигаются на shift по алфавиту, регистр сохраняется,
+    все остальные символы не меняются
     """
     ciphertext = ""
-    # PUT YOUR CODE HERE
+    shift = shift % 26 #сдвиг всегда будет в диапазоне от 0 до 25
+
+    for ch in plaintext:
+        code = ord(ch)
+
+        if 65 <= code <= 90: #заглавная буква A-Z
+            pos = code - 65
+            new_pos = (pos + shift) % 26
+            ciphertext += chr(65 + new_pos)
+
+        elif 97 <= code <= 122: #строчная буква a-z
+            pos = code - 97
+            new_pos = (pos + shift) % 26
+            ciphertext += chr(97 + new_pos)
+
+        else: #другие символы не шифрует 
+            ciphertext += ch
+
     return ciphertext
 
 
-def decrypt_caesar(ciphertext: str, shift: int = 3) -> str:
-    """
-    Decrypts a ciphertext using a Caesar cipher.
-    >>> decrypt_caesar("SBWKRQ")
-    'PYTHON'
-    >>> decrypt_caesar("sbwkrq")
-    'python'
-    >>> decrypt_caesar("Sbwkrq3.6")
-    'Python3.6'
-    >>> decrypt_caesar("")
-    ''
-    """
+def decrypt_caesar(ciphertext: str, shift: int = 3) -> str: 
     plaintext = ""
-    # PUT YOUR CODE HERE
+    shift = shift % 26
+
+    for ch in ciphertext:
+        code = ord(ch)
+
+        if 65 <= code <= 90:
+            pos = code - 65
+            new_pos = (pos - shift) % 26
+            plaintext += chr(65 + new_pos)
+
+        elif 97 <= code <= 122:
+            pos = code - 97
+            new_pos = (pos - shift) % 26
+            plaintext += chr(97 + new_pos)
+
+        else:
+            plaintext += ch
+
     return plaintext
